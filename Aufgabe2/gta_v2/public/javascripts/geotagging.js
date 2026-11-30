@@ -138,8 +138,18 @@ class MapManager {
  * It is called once the page has been fully loaded.
  */
 // ... your code here ...
+function updateLocation() {
+  LocationHelper.findLocation((location) => {
+    console.log('Location: ', location);
+    document.getElementById('add_tag__lat').value = location.latitude;
+    document.getElementById('add_tag__long').value = location.longitude;
+    document.getElementById('search__lat').value = location.latitude;
+    document.getElementById('search__long').value = location.longitude;
+  });
+}
 
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener('DOMContentLoaded', () => {
-  alert("Please change the script 'geotagging.js'");
+  //alert("Please change the script 'geotagging.js'");
+  updateLocation();
 });
