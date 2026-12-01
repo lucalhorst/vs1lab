@@ -109,8 +109,8 @@ class MapManager {
   initMap(latitude, longitude, zoom = 18) {
     // set up dynamic Leaflet map
     this.#map = L.map('map').setView([latitude, longitude], zoom);
-    var mapLink = '<a href="http://openstreetmap.org">OpenStreetMap</a>';
-    L.tileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    var mapLink = '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; ' + mapLink + ' Contributors',
     }).addTo(this.#map);
     this.#markers = L.layerGroup().addTo(this.#map);
@@ -133,11 +133,9 @@ class MapManager {
 }
 
 /**
- * TODO: 'updateLocation'
  * A function to retrieve the current location and update the page.
  * It is called once the page has been fully loaded.
  */
-// ... your code here ...
 function updateLocation() {
   LocationHelper.findLocation((location) => {
     console.log('Location: ', location);
@@ -145,6 +143,12 @@ function updateLocation() {
     document.getElementById('add_tag__long').value = location.longitude;
     document.getElementById('search__lat').value = location.latitude;
     document.getElementById('search__long').value = location.longitude;
+    document.getElementById('mapView').remove();
+    document.getElementById('mapCaption').remove();
+
+    const mapManager = new MapManager();
+    mapManager.initMap(location.latitude, location.longitude);
+    mapManager.updateMarkers(location.latitude, location.longitude);
   });
 }
 
