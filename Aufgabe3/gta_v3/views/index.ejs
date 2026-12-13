@@ -37,16 +37,16 @@
           <fieldset>
             <legend>Add a new GeoTag</legend>
             <label for="tlat">Latitude:</label>
-            <input type="number" id="add_tag__lat" value="31.4159268" readonly />
+            <input type="number" id="add_tag__lat" name="latitude" value="<%= typeof latitude !== 'undefined' ? latitude : '' %>" readonly />
 
             <label for="tlong">Longitude:</label>
-            <input type="number" id="add_tag__long" value="27.1828182" readonly />
+            <input type="number" id="add_tag__long" name="longitude" value="<%= typeof longitude !== 'undefined' ? longitude : '' %>" readonly />
 
             <label for="tname">Name:</label>
-            <input type="text" id="add_tag__name" placeholder="e.g. Funny cords" required maxlength="10" />
+            <input type="text" id="add_tag__name" name="name" placeholder="e.g. Funny cords" required maxlength="10" />
 
             <label for="thashtag">Hashtag:</label>
-            <input type="text" id="add_tag__hashtag" placeholder="e.g. #fun" pattern="#[a-zA-Z]{1,10}" />
+            <input type="text" id="add_tag__hashtag" name="hashtag" placeholder="e.g. #fun" pattern="#[a-zA-Z]{1,10}" />
 
             <input type="submit" value="Add Tag" />
           </fieldset>
@@ -62,11 +62,11 @@
           <fieldset>
             <legend>Search</legend>
             <label for="sterm">Searchterm or keywords:</label>
-            <input type="search" id="search__term" placeholder="e.g. fun" />
+            <input type="search" id="search__term" name="searchterm" placeholder="e.g. fun" />
 
-            <input type="hidden" id="search__lat" placeholder="31.4159268" />
+            <input type="hidden" id="search__lat" name="latitude" value="<%= typeof latitude !== 'undefined' ? latitude : '' %>" />
 
-            <input type="hidden" id="search__long" placeholder="27.1828182" />
+            <input type="hidden" id="search__long" name="longitude" value="<%= typeof longitude !== 'undefined' ? longitude : '' %>" />
 
             <input type="submit" value="search" />
           </fieldset>
