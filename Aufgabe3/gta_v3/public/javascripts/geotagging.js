@@ -148,7 +148,9 @@ function updateLocation() {
 
     const mapManager = new MapManager();
     mapManager.initMap(location.latitude, location.longitude);
-    mapManager.updateMarkers(location.latitude, location.longitude);
+    // GeoTags of the current search result, embedded by the server as JSON in the data-tags attribute
+    const tags = JSON.parse(document.getElementById('map').dataset.tags || '[]');
+    mapManager.updateMarkers(location.latitude, location.longitude, tags);
   });
 }
 
