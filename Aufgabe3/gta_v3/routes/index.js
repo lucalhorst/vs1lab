@@ -43,10 +43,14 @@ GeoTagExamples.tagList.forEach(([name, latitude, longitude, hashtag]) => {
  *
  * Requests carry no parameters.
  *
- * As response, the ejs-template is rendered without geotag objects.
+ * Show the examples while the browser determines the user's location.
  */
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [], latitude: '', longitude: '' });
+  res.render('index', {
+    taglist: geotagStore.getGeoTags(),
+    latitude: '',
+    longitude: '',
+  });
 });
 
 /**
@@ -96,10 +100,7 @@ router.post('/discovery', (req, res) => {
   const lat = parseFloat(latitude);
   const lon = parseFloat(longitude);
 
-  const taglist =
-    Number.isNaN(lat) || Number.isNaN(lon)
-      ? []
-      : geotagStore.searchNearbyGeoTags(lat, lon, searchterm);
+  const taglist = Number.isNaN(lat) || Number.isNaN(lon) ? [] : geotagStore.searchNearbyGeoTags(lat, lon, searchterm);
 
   res.render('index', {
     taglist,

@@ -19,6 +19,10 @@ class InMemoryGeoTagStore {
     this.#geotags.push(geoTag);
   }
 
+  getGeoTags() {
+    return this.#geotags;
+  }
+
   /**
    * Delete all geotags with the given name from the store.
    * @param {string} name name of the geotag(s) to delete
@@ -36,7 +40,10 @@ class InMemoryGeoTagStore {
    */
   #location(latitude, longitude) {
     if (latitude !== null && typeof latitude === 'object') {
-      return { latitude: parseFloat(latitude.latitude), longitude: parseFloat(latitude.longitude) };
+      return {
+        latitude: parseFloat(latitude.latitude),
+        longitude: parseFloat(latitude.longitude),
+      };
     }
     return { latitude: parseFloat(latitude), longitude: parseFloat(longitude) };
   }
@@ -49,9 +56,7 @@ class InMemoryGeoTagStore {
     const earthRadiusMeters = 6371000;
     const dLat = toRad(lat2 - lat1);
     const dLon = toRad(lon2 - lon1);
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
     return 2 * earthRadiusMeters * Math.asin(Math.sqrt(a));
   }
 
@@ -69,12 +74,8 @@ class InMemoryGeoTagStore {
     }
     return this.#geotags.filter(
       (geoTag) =>
-        InMemoryGeoTagStore.#distanceMeters(
-          location.latitude,
-          location.longitude,
-          geoTag.latitude,
-          geoTag.longitude
-        ) <= radiusMeters
+        InMemoryGeoTagStore.#distanceMeters(location.latitude, location.longitude, geoTag.latitude, geoTag.longitude) <=
+        radiusMeters,
     );
   }
 
@@ -100,8 +101,7 @@ class InMemoryGeoTagStore {
     }
     return nearby.filter(
       (geoTag) =>
-        (geoTag.name ?? '').toLowerCase().includes(term) ||
-        (geoTag.hashtag ?? '').toLowerCase().includes(term)
+        (geoTag.name ?? '').toLowerCase().includes(term) || (geoTag.hashtag ?? '').toLowerCase().includes(term),
     );
   }
 }
